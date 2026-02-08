@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine? 💕</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffc2e2 50%, #ff9ec9 100%);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* 1. FLOATING HEARTS CSS */
+        .heart-bg {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            animation: float 10s infinite linear;
+            opacity: 0;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(110vh) translateX(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(-20vh) translateX(50px) rotate(360deg); opacity: 0; }
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px 20px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(255, 105, 180, 0.3);
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            z-index: 10;
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 2.2rem;
+            color: #ff1493;
+            margin-bottom: 20px;
+        }
+
+        .media-stack {
+            position: relative;
+            margin: 20px auto;
+            width: 100%;
+            max-width: 350px;
+        }
+
+        .main-img {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            display: block;
+        }
+
+        .interaction-gif {
+            width: 100px;
+            height: 100px;
+            position: absolute;
+            bottom: -20px;
+            right: -15px;
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            background: white;
+            z-index: 11;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 40px;
+            min-height: 60px;
+        }
+
+        button {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        #yes-button {
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff1493 100%);
+            color: white;
+            z-index: 12;
+        }
+
+        #no-button {
+            background: #e0e0e0;
+            color: #666;
+            z-index: 1000;
+            transition: all 0.1s ease-out;
+            white-space: nowrap;
+        }
+
+        .hidden { display: none !important; }
+
+        .gift-box-btn {
+            background: #fff0f5;
+            border: 2px solid #ffc2e2;
+            padding: 20px;
+            font-size: 2rem;
+            border-radius: 15px;
+            cursor: pointer;
+        }
+
+        .gift-box-btn:hover {
+            border-color: #ff1493;
+            transform: scale(1.05);
+        }
+
+        .gift-reveal-content {
+            padding: 10px;
+            max-height: 60vh;
+            overflow-y: auto;
+        }
+
+        .gift-text {
+            font-size: 1.1rem;
+            color: #ff1493;
+            line-height: 1.6;
+            font-weight: 600;
+            text-align: left;
+            white-space: pre-wrap;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 25px;
+        }
+
+        .nav-btn {
+            background: #ff1493;
+            color: white;
+            padding: 10px 20px;
+            font-size: 1rem;
+        }
+
+        .back-btn {
+            background: #bdbdbd;
+            color: white;
+            padding: 10px 20px;
+            font-size: 1rem;
+        }
+
+        #confirm-btn {
+            background: #ff1493;
+            color: white;
+            width: 100%;
+            margin-top: 20px;
+            padding: 15px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="heart-bg" id="heartBg"></div>
+
+    <div class="container">
+        <h1 id="header-text">Will you be my Valentine? 💕</h1>
+        
+        <div id="main-display">
+            <div class="media-stack">
+                <img src="dream.jpeg" class="main-img" alt="Us" onerror="this.src='https://via.placeholder.com/350x450?text=Us'">
+                <img id="interaction-gif" 
+                     src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM2Zic3RndXN5ZXF3Z3N1Y25pYzhueXF4ZzZueXNueXNueXNueXNueSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/cLS1cfxvGOPVpf9g3y/giphy.gif" 
+                     class="interaction-gif">
+            </div>
+
+            <div class="buttons" id="btn-group">
+                <button id="yes-button">Yes! 💖</button>
+                <button id="no-button">No 😢</button>
+            </div>
+        </div>
+
+        <div id="gift-section" class="hidden">
+            <div id="gift-selection">
+                <h2 style="color: #ff1493; margin-bottom: 20px; font-family: 'Pacifico';">Pick a surprise! 🎁</h2>
+                <div style="display: flex; gap: 15px; justify-content: center;">
+                    <button class="gift-box-btn" onclick="revealGift(1)">🎁 1</button>
+                    <button class="gift-box-btn" onclick="revealGift(2)">🎁 2</button>
+                    <button class="gift-box-btn" onclick="revealGift(3)">🎁 3</button>
+                </div>
+            </div>
+
+            <div id="gift-display" class="hidden">
+                <div class="gift-reveal-content">
+                    <p id="gift-msg" class="gift-text"></p>
+                    <button id="confirm-btn" class="hidden" onclick="sendFinalEmail()">Confirm Date 💌</button>
+                </div>
+                <div class="nav-buttons">
+                    <button onclick="backToGifts()" class="back-btn">← Back</button>
+                    <button id="next-gift-btn" onclick="nextGift()" class="nav-btn">Next Gift ✨</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function createHeart() {
+            const heartBg = document.getElementById('heartBg');
+            const hearts = ['❤️', '💖', '💕', '💗', '🌸'];
+            const div = document.createElement('div');
+            div.className = 'heart';
+            div.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+            div.style.left = Math.random() * 100 + 'vw';
+            div.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            div.style.animationDuration = (Math.random() * 4 + 6) + 's';
+            heartBg.appendChild(div);
+            setTimeout(() => div.remove(), 10000);
+        }
+        setInterval(createHeart, 300);
+
+        const noBtn = document.getElementById('no-button');
+        const yesBtn = document.getElementById('yes-button');
+        const interactGif = document.getElementById('interaction-gif');
+        const header = document.getElementById('header-text');
+
+        const BEGGY = "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM2Zic3RndXN5ZXF3Z3N1Y25pYzhueXF4ZzZueXNueXNueXNueXNueSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/cLS1cfxvGOPVpf9g3y/giphy.gif";
+        const SMIRKY = "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueXNueXNueXNueXNueXNueXNueXNueXNueXNueXNueSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/vXDeO68a4VKdq/giphy.gif";
+        const CELEBRATE = "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExN3E3dWR4YjJ6aWRrbDNuN3ppcjJsbzJ5dGRic29rcWFmY2F4eHNnbiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/artj92V8o75VPL7AeQ/giphy.gif";
+
+        const noMessages = [
+            "Are you sure? 🥺", "Really? 😢", "Think again! 💔",
+            "Don't do this... 🙏", "I'm gonna cry! 😭", "Click the pink one! 👉",
+            "You're heartless! 🌵", "Wrong button! 🚫", "Nice try! 😂",
+            "You can't catch me! 🏃‍♂️", "Give up already! 💖"
+        ];
+        let messageIndex = 0;
+        let currentGiftIndex = 1;
+
+        function moveButton() {
+            interactGif.src = SMIRKY;
+            noBtn.textContent = noMessages[messageIndex];
+            messageIndex = (messageIndex + 1) % noMessages.length;
+            const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+            const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+            const randomX = Math.max(20, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(20, Math.floor(Math.random() * maxY));
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        noBtn.addEventListener('mouseover', moveButton);
+        noBtn.addEventListener('touchstart', (e) => { e.preventDefault(); moveButton(); });
+        noBtn.addEventListener('mouseleave', () => { interactGif.src = BEGGY; });
+
+        yesBtn.addEventListener('click', () => {
+            document.getElementById('main-display').classList.add('hidden');
+            header.textContent = "I Knew You'd Say Yes! ❤️";
+            interactGif.src = CELEBRATE;
+            interactGif.style.position = "relative";
+            interactGif.style.margin = "20px auto";
+            interactGif.style.display = "block";
+            interactGif.style.right = "auto";
+            interactGif.style.bottom = "auto";
+            document.getElementById('gift-section').classList.remove('hidden');
+        });
+
+        const giftData = {
+            1: { msg: "Madhura, you are the most beautiful thing my heart has ever recognized. I used to think love was something dramatic, something loud—something that arrives with fireworks and storms. But you taught me that the real magic happens in the quiet moments: the way your voice softens when you say my name, the way your smile curves just a little bit more when you’re teasing me, the way your eyes glow when you’re talking about something you care about. You became my peace before you even knew you were important to me. And it scares me, in a beautiful way, how much I care.\n\nBecause loving you doesn’t feel like a choice—it feels like breathing. It feels like something written into the fabric of my existence long before I understood what destiny even meant. It feels like those grand, sweeping, destined romances from Bridgerton where two lives collide as if the universe itself orchestrated every step.\n\nP.S. this confession—is just the beginning." },
+            2: { msg: "My Vaani Batra, this is my promise to you .\nIf this world ever gets too loud for you, remember this — I will always find my way back to your silence. I don’t promise perfection. I promise intention with infinite intention to fulfill them.\nI promise staying — when it’s easy, and especially when it’s not. I promise to be the hand you don’t have to ask for. The voice that steadies you when everything else trembles. The presence that doesn’t demand, only chooses — you, every time.\n\nYou are not a chapter I plan to finish. You are the story I intend to live inside. I want to grow with you, learn with you, protect the parts of you the world never gets to touch.\n\nAnd even if the stars forget their way, even if time tries to thin us out, know this —\nI am not here for a season. I am here with forever in my pocket, saving it… for you. Always YOU.\n\n— yours always ,\nyour Nerdy Krrish Kapoor✨" },
+            3: { msg: "I don’t just care about you — I prioritize you.\nIn my days, my decisions, my patience, my effort… you matter in ways that don’t need to be loud to be real. You are not an option I fit into my life. You are the place my life naturally leans toward.\n\nI want to treat you royally — not with empty grandeur, but with consistency, respect, and intention. The kind of royalty where you never have to question your worth, your place, or my loyalty. I want to love you loyally — with steadiness, with honesty, with a presence that doesn’t disappear when things get real. I want to be the man you feel safe building with, not just dreaming with.\n\nAnd I want to love you in a way so deep, so attentive, so sure… that even romance itself would struggle to keep up. I want to listen to you when you speak — and when you don’t. To hold your hand not just in moments of joy, but in quiet, ordinary days that still deserve tenderness.\nTo make you feel protected without being possessed, adored without being overwhelmed, loved without conditions. You mean more to me than words dressed up as poetry. You mean intention. You mean effort.\nYou mean staying. \n\nSo on the 14th of February, let me take you out. Let me plan a date where you don’t have to think, worry, or second-guess anything. Where you’re simply cherished, celebrated, and reminded — in every small detail — that you are deeply wanted.\nI promise you this: It won’t just be a date. It will be a memory we’ll smile about long after the night ends. And I can’t wait to see you there — with me. ❤️" }
+        };
+
+        function revealGift(num) {
+            currentGiftIndex = num;
+            document.getElementById('gift-selection').classList.add('hidden');
+            document.getElementById('gift-display').classList.remove('hidden');
+            document.getElementById('gift-msg').textContent = giftData[num].msg;
+            
+            const nextBtn = document.getElementById('next-gift-btn');
+            const confirmBtn = document.getElementById('confirm-btn');
+            
+            if (num === 3) {
+                nextBtn.classList.add('hidden');
+                confirmBtn.classList.remove('hidden');
+            } else {
+                nextBtn.classList.remove('hidden');
+                confirmBtn.classList.add('hidden');
+            }
+        }
+
+        function nextGift() {
+            if (currentGiftIndex < 3) {
+                revealGift(currentGiftIndex + 1);
+            }
+        }
+
+        function backToGifts() {
+            document.getElementById('gift-display').classList.add('hidden');
+            document.getElementById('gift-selection').classList.remove('hidden');
+        }
+
+        function sendFinalEmail() {
+            const recipient = "arkabasuxaverian@gmail.com";
+            const subject = "A message for you, Arka ✨";
+            const body = `Hey you,\n\nAll the best for Tuesday—though I have a feeling you already know what you do to me when you dance. I’ll be there, watching from the crowd, cheering just loud enough to be noticed… and smiling just enough for you to wonder why 😌\n\nGo on, move the way only you do. I’ll pretend I’m calm while every part of me is leaning toward the stage. If our eyes meet for even a second, that’s it—I’ll forget where I am and why anyone else exists.\n\nI can’t wait to see you dance… but I’m saving the anticipation for the 14th. That day, I want you close enough that words won’t be necessary—just presence, warmth, and that quiet feeling that says this is where I belong 😉I want you unhurried, close, and certain of how deeply you are chosen. No noise. No rush. Just us, exactly where we should be.\n\nNow go be breathtaking. I’ll be there, clapping properly… and thinking very Much about you-quietly proud, impossibly steady, and completely yours.\n\nYours Forever,\nArka`;
+            
+            alert("Notification request accepted! Confirming the date... 💖");
+            window.location.href = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        }
+    </script>
+</body>
+</html>
